@@ -77,8 +77,8 @@ a:focus-visible {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(210px, 25%, 280px);
   align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
-  padding: clamp(2rem, 5vw, 4.3rem);
+  gap: clamp(1.75rem, 4vw, 4rem);
+  padding: clamp(1.8rem, 4vw, 3.2rem);
   border-radius: 1.7rem;
   color: #f7fbfa;
   background: linear-gradient(125deg, #173b48 0%, #154d54 62%, #1c6464 100%);
@@ -186,7 +186,7 @@ a:focus-visible {
 .profile-links a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.25rem;
+  min-height: 2.75rem;
   padding: 0.34rem 0.78rem;
   border: 1px solid rgba(224, 246, 240, 0.3);
   border-radius: 999px;
@@ -204,7 +204,7 @@ a:focus-visible {
 
 .portrait {
   width: 100%;
-  height: clamp(280px, 34vw, 390px);
+  height: clamp(265px, 31vw, 350px);
   aspect-ratio: 4 / 5;
   display: block;
   object-fit: cover;
@@ -232,7 +232,10 @@ a:focus-visible {
 }
 
 .site-nav a {
+  display: inline-flex;
+  align-items: center;
   flex: none;
+  min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
   border-radius: 0.55rem;
   color: #405a63;
@@ -250,7 +253,7 @@ a:focus-visible {
 
 main {
   display: grid;
-  gap: 1rem;
+  gap: 1.2rem;
 }
 
 .section {
@@ -292,6 +295,7 @@ h2 {
 
 .section-body {
   min-width: 0;
+  max-width: 74ch;
 }
 
 .section-body > :first-child {
@@ -390,15 +394,24 @@ h3 {
 .publication-list,
 .project-list {
   display: grid;
-  gap: 0.8rem;
+  gap: 0;
 }
 
 .publication-list li,
 .project-list > li {
-  padding: 1.1rem 1.25rem;
-  border: 1px solid #e1e9e6;
-  border-radius: 0.75rem;
-  background: #fbfdfc;
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.publication-list li:first-child,
+.project-list > li:first-child {
+  padding-top: 0;
+}
+
+.publication-list li:last-child,
+.project-list > li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .publication-list li p,
@@ -462,44 +475,73 @@ h3 {
   }
 
   .hero {
-    grid-template-columns: 1fr;
-    gap: 1.55rem;
-    padding: 1.5rem;
+    display: block;
+    padding: 1.2rem;
     border-radius: 1.15rem;
   }
 
   .portrait {
-    grid-row: 1;
-    width: 125px;
-    height: 145px;
+    position: absolute;
+    top: 1.2rem;
+    right: 1.2rem;
+    width: 96px;
+    height: 112px;
     border-width: 3px;
     border-radius: 0.75rem;
     object-position: center 28%;
   }
 
   .hero h1 {
-    font-size: clamp(2.4rem, 10vw, 3.5rem);
+    max-width: calc(100% - 110px);
+    font-size: clamp(2.05rem, 8vw, 2.9rem);
+    line-height: 1.08;
   }
 
-  .hero h1 span {
-    white-space: normal;
+  .hero h1 > span {
+    display: block;
+    margin-top: 0.18rem;
+    font-size: 0.67em;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .hero h1 .chinese-name {
+    font-size: 1em;
+    vertical-align: 0;
+  }
+
+  .institution {
+    margin-top: 1.1rem;
+  }
+
+  .contact {
+    gap: 0.2rem 0.75rem;
+    margin-top: 1.15rem;
+    padding-top: 0.9rem;
+    font-size: 0.93rem;
+  }
+
+  .profile-links {
+    gap: 0.45rem;
+    margin-top: 0.95rem;
   }
 
   .site-nav {
     position: static;
-    flex-wrap: wrap;
-    overflow: visible;
-    margin: 0.7rem 0 0.9rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0.55rem 0 0.85rem;
+    padding: 0.3rem;
     border-radius: 0.75rem;
   }
 
   .site-nav a {
-    padding: 0.4rem 0.55rem;
+    padding: 0.4rem 0.7rem;
     font-size: 0.78rem;
   }
 
   .section {
-    padding: 1.4rem;
+    padding: 1.25rem;
     border-radius: 0.9rem;
   }
 }

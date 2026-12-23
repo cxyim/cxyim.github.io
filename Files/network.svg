@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" fill="none">
+  <defs>
+    <radialGradient id="fade">
+      <stop offset=".4" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="soft-edge">
+      <ellipse cx="366" cy="213" rx="371" ry="287" fill="url(#fade)"/>
+    </mask>
+    <circle id="node" r="3.7" fill="#66a596"/>
+    <circle id="pin" r="5.8" fill="#287666" stroke="#f6faf4" stroke-width="2"/>
+    <circle id="sun" r="5" fill="#da7542"/>
+  </defs>
+  <g mask="url(#soft-edge)">
+    <g stroke="#689c90" stroke-width="1" stroke-opacity=".42">
+      <path d="M-1 56 100 139 145 61 239 101 319 20 419 60 512 2 606 87 686 58 724 134
+               M100 139 32 216 117 251 156 193 100 139 239 101 156 193 245 222 239 101 282 146
+               M145 61 229 3 239 101 310 75 319 20
+               M55 370 117 251 194 284 156 193 137 342 194 284 245 222 284 349 194 284 209 396
+               M137 342 284 349 209 396 137 342 55 370 16 285 117 251
+               M284 349 357 411 453 343 513 387 574 318 663 373 622 265 712 236
+               M513 387 638 426 663 373 709 329 622 265 574 318 547 228 622 265 580 157 547 228 484 265
+               M547 228 686 179 580 157 606 87 544 97 580 157 493 189
+               M512 2 544 97 465 121 419 60 544 97 606 87 686 179 622 265
+               M686 179 724 134 686 58M453 343 574 318 484 265 453 343"/>
+    </g>
+    <g stroke="#699486" stroke-opacity=".43" stroke-width=".9">
+      <circle cx="376" cy="206" r="171"/>
+      <ellipse cx="376" cy="206" rx="274" ry="121" transform="rotate(-32 376 206)" stroke-dasharray="3 5"/>
+    </g>
+    <use href="#node" x="32" y="216"/><use href="#pin" x="100" y="139"/>
+    <use href="#node" x="145" y="61"/><use href="#sun" x="239" y="101"/>
+    <use href="#node" x="319" y="20"/><use href="#node" x="117" y="251"/>
+    <use href="#pin" x="156" y="193"/><use href="#pin" x="194" y="284"/>
+    <use href="#sun" x="137" y="342"/><use href="#node" x="284" y="349"/>
+    <use href="#node" x="209" y="396"/><use href="#node" x="512" y="2"/>
+    <use href="#node" x="453" y="343"/><use href="#pin" x="513" y="387"/>
+    <use href="#pin" x="574" y="318"/><use href="#node" x="622" y="265"/>
+    <use href="#node" x="663" y="373"/><use href="#sun" x="547" y="228"/>
+    <use href="#node" x="580" y="157"/><use href="#pin" x="544" y="97"/>
+    <use href="#sun" x="606" y="87"/><use href="#node" x="686" y="179"/>
+  </g>
+</svg>

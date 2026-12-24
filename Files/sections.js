@@ -12,7 +12,7 @@ let frame;
 
 function update() {
   frame = null;
-  const top = nav.offsetHeight;
+  const top = getComputedStyle(nav).position === 'sticky' ? nav.offsetHeight : 0;
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   let active = entries[0];
   for (const entry of entries) {
@@ -31,13 +31,6 @@ function update() {
   current?.link.removeAttribute('aria-current');
   current = active;
   active.link.setAttribute('aria-current', 'location');
-
-  // Reveal the current link on small screens without scrolling the document.
-  const item = active.link.getBoundingClientRect();
-  const row = strip.getBoundingClientRect();
-  if (item.left < row.left || item.right > row.right) {
-    strip.scrollLeft += item.left - row.left - (row.width - item.width) / 2;
-  }
 }
 
 function schedule() {
@@ -63,6 +56,7 @@ function measure() {
 }
 
 measure();
+if ('ResizeObserver' in window) new ResizeObserver(measure).observe(nav);
 window.addEventListener('scroll', schedule, { passive: true });
 window.addEventListener('resize', measure);
 window.addEventListener('hashchange', followHash);
